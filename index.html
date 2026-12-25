@@ -1,1 +1,245 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Anything Builder</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#090d19;
+ color:white;
+}
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #273047;
+}
+.logo{font-size:21px;font-weight:bold;color:#8b9cff}
+.logo span{color:#fff}
+nav button{
+ background:transparent;
+ color:white;
+ border:0;
+ padding:8px;
+}
+main{max-width:850px;margin:auto;padding:25px 18px}
+.hero{text-align:center;padding:35px 0}
+.hero h1{font-size:36px;margin:10px 0}
+.hero h1 span{color:#899cff}
+.hero p{color:#aab3c8;line-height:1.6}
+.tag{
+ display:inline-block;
+ padding:8px 14px;
+ border-radius:30px;
+ background:#202b50;
+ color:#aebaff;
+ font-size:13px;
+}
+.panel{
+ background:#151d31;
+ border:1px solid #303c59;
+ padding:20px;
+ border-radius:18px;
+ margin-top:20px;
+}
+.tabs{display:flex;gap:10px;margin-bottom:18px}
+.tabs button{
+ flex:1;padding:12px;
+ border:1px solid #394563;
+ border-radius:10px;
+ background:#202a42;
+ color:white;
+}
+.tabs button.active{background:#596de8}
+textarea{
+ width:100%;
+ min-height:125px;
+ background:#0d1425;
+ color:white;
+ border:1px solid #3b496b;
+ border-radius:12px;
+ padding:15px;
+ font-size:15px;
+ resize:vertical;
+}
+textarea:focus{outline:2px solid #788aff}
+.primary{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:11px;
+ background:linear-gradient(90deg,#5868ec,#a05be9);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:15px;
+}
+.secondary{
+ padding:11px 15px;
+ background:#27334f;
+ color:white;
+ border:1px solid #455477;
+ border-radius:9px;
+}
+.small{color:#aab3c8;font-size:13px;line-height:1.5}
+.preview{
+ background:white;
+ color:#222;
+ border-radius:12px;
+ overflow:hidden;
+ min-height:180px;
+}
+.preview iframe{width:100%;height:360px;border:0;background:white}
+.section-title{margin-top:35px}
+footer{text-align:center;padding:30px;color:#8993a9;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ AI <span>ANYTHING</span></div>
+ <nav><button>Home</button><button>About</button></nav>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="tag">✦ YOUR IDEAS, BUILT WITH AI</div>
+  <h1>Build <span>Anything.</span></h1>
+  <p>Describe your idea. Create a website preview or explore an app concept.</p>
+ </section>
+
+ <section class="panel">
+  <h2>🚀 Create your project</h2>
+
+  <div class="tabs">
+   <button id="webTab" class="active" onclick="setMode('website')">🌐 Website</button>
+   <button id="appTab" onclick="setMode('app')">📱 App concept</button>
+  </div>
+
+  <label for="prompt">Describe what you want to build:</label>
+  <textarea id="prompt" placeholder="Example: Create a modern website for my online clothing store with a home page, products and contact section..."></textarea>
+
+  <p class="small">Be specific about the design, features and purpose of your project.</p>
+
+  <button class="primary" onclick="generate()">✦ Generate my project</button>
+ </section>
+
+ <section class="section-title">
+  <h2>🖥️ Live Preview</h2>
+  <p class="small" id="status">Your project preview will appear here.</p>
+  <div class="preview">
+   <iframe id="preview" title="Website preview" sandbox></iframe>
+  </div>
+  <button class="secondary" onclick="downloadProject()">⬇ Download HTML</button>
+ </section>
+
+ <section class="panel">
+  <h2>✨ What you can create</h2>
+  <p>🌐 Business websites</p>
+  <p>🛍️ Online stores</p>
+  <p>🎮 Game concepts</p>
+  <p>📱 Mobile app concepts</p>
+  <p>📚 Education platforms</p>
+  <p>💼 Portfolio websites</p>
+ </section>
+</main>
+
+<footer>
+ AI Anything Builder © 2026<br>
+ Made for creators and dreamers.
+</footer>
+
+<script>
+let mode="website";
+let generated="";
+
+function setMode(value){
+ mode=value;
+ document.getElementById("webTab").classList.toggle("active",value==="website");
+ document.getElementById("appTab").classList.toggle("active",value==="app");
+ document.getElementById("prompt").placeholder=
+ value==="website"?
+ "Describe your website...":
+ "Describe your mobile app idea...";
+}
+
+function escapeHTML(text){
+ return text.replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){
+  alert("Please describe your project first!");
+  return;
+ }
+
+ const safe=escapeHTML(prompt);
+
+ if(mode==="website"){
+ generated=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My AI Project</title>
+<style>
+body{font-family:Arial;margin:0;text-align:center;color:#20243a}
+header{background:#202b55;color:white;padding:25px}
+main{padding:50px 20px}
+h1{font-size:34px;color:#4458c8}
+p{line-height:1.7}
+button{background:#596de8;color:white;border:0;padding:14px 25px;border-radius:8px}
+</style>
+</head>
+<body>
+<header><h2>My New Website</h2></header>
+<main>
+<h1>Welcome to My Project</h1>
+<p>${safe}</p>
+<button>Get Started</button>
+</main>
+</body>
+</html>`;
+ }else{
+ generated=`<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Concept</title>
+<style>body{font-family:Arial;background:#10182b;color:white;padding:25px;text-align:center}
+.card{background:#202e4d;padding:25px;border-radius:20px;margin-top:30px}
+</style></head>
+<body><h2>📱 My App Concept</h2>
+<div class="card"><h1>Welcome!</h1><p>${safe}</p>
+<p>App concept preview</p></div></body></html>`;
+ }
+
+ document.getElementById("preview").srcdoc=generated;
+ document.getElementById("status").textContent=
+ "Your project preview is ready! This is a starter template, not an AI-generated full application.";
+}
+
+function downloadProject(){
+ if(!generated){
+  alert("Generate a project first!");
+  return;
+ }
+ const blob=new Blob([generated],{type:"text/html"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="my-ai-project.html";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
+
